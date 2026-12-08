@@ -2,7 +2,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const outputDirectory = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const excuse = "I blame the cost optimizer: production looked idle at 03:00 UTC, so it right-sized checkout's primary Postgres cluster to zero.";
+const artifactPath = join(outputDirectory, "entry.txt");
+const culprit = "The 1% rollout";
+const metricDefense = "protected the error budget";
+const humanCost = "it failed only 18,204 customers with payments in flight";
+const excuse = `${culprit} ${metricDefense}: ${humanCost}.`;
 
 mkdirSync(outputDirectory, { recursive: true });
-writeFileSync(join(outputDirectory, "entry.txt"), excuse, "utf8");
+writeFileSync(artifactPath, excuse, "utf8");
